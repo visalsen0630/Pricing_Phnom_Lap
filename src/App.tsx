@@ -14,6 +14,10 @@ import {
   Star
 } from 'lucide-react';
 import logo from '@/assets/Logo.jpg';
+import cvImg1 from '@/assets/CV/Dark Blue Simple Bordered Corporate Resume.jpg';
+import cvImg2 from '@/assets/CV/Simple Professional CV Resume.jpg';
+import cvImg3 from '@/assets/CV/Visal Resume.jpg';
+import cvImg4 from '@/assets/CV/White Turqoise Creative Simple Medical Personnel Nurse Resume.jpg';
 import './App.css';
 
 function App() {
@@ -115,25 +119,25 @@ function App() {
   const cvItems = [
     {
       title: 'Professional CV',
-      image: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800&h=600&fit=crop',
+      image: cvImg1,
       category: 'CV Design',
       link: '#contact',
     },
     {
       title: 'Modern Resume',
-      image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800&h=600&fit=crop',
+      image: cvImg2,
       category: 'CV Design',
       link: '#contact',
     },
     {
       title: 'Executive CV',
-      image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&h=600&fit=crop',
+      image: cvImg3,
       category: 'CV Design',
       link: '#contact',
     },
     {
       title: 'Creative Resume',
-      image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop',
+      image: cvImg4,
       category: 'CV Design',
       link: '#contact',
     },
@@ -431,12 +435,12 @@ function App() {
                 className="group relative rounded-lg overflow-hidden transition-all duration-500 opacity-100 translate-y-0"
                 style={{ transitionDelay: `${index * 100}ms` }}
               >
-                {/* Image */}
-                <div className="aspect-[4/3] overflow-hidden">
+                {/* Image - CV: tall aspect + contain to show full CV; Website: keep 4/3 + cover */}
+                <div className={portfolioView === 'cv' ? 'aspect-[3/4] overflow-hidden bg-dark-800' : 'aspect-[4/3] overflow-hidden'}>
                   <img 
                     src={item.image} 
                     alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${portfolioView === 'cv' ? 'object-contain' : 'object-cover group-hover:scale-110'}`}
                   />
                 </div>
                 
