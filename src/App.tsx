@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { 
   Check, 
   ArrowRight, 
@@ -11,7 +12,9 @@ import {
   Palette,
   Rocket,
   ChevronRight,
-  Star
+  Star,
+  Menu,
+  X
 } from 'lucide-react';
 import logo from '@/assets/Logo.jpg';
 import cvImg1 from '@/assets/CV/Dark Blue Simple Bordered Corporate Resume.jpg';
@@ -23,6 +26,7 @@ import './App.css';
 function App() {
   const [isVisible, setIsVisible] = useState<Record<string, boolean>>({});
   const [portfolioView, setPortfolioView] = useState<'website' | 'cv'>('website');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const observerRef = useRef<IntersectionObserver | null>(null);
 
   useEffect(() => {
@@ -181,14 +185,53 @@ function App() {
               <img src={logo} alt="Phnom Digital Lab" className="h-14 w-auto rounded-lg object-contain" />
             </a>
             
+            {/* Desktop nav */}
             <div className="hidden md:flex items-center gap-8">
               <a href="#services" className="text-sm text-gray-400 hover:text-white transition-colors">Services</a>
               <a href="#pricing" className="text-sm text-gray-400 hover:text-white transition-colors">Pricing</a>
               <a href="#portfolio" className="text-sm text-gray-400 hover:text-white transition-colors">Portfolio</a>
               <a href="#contact" className="btn-primary text-xs py-2 px-4">Get Started</a>
             </div>
+
+            {/* Mobile burger button */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              className="md:hidden p-2 rounded-lg bg-dark-800 text-gray-400 hover:text-white hover:bg-dark-700 transition-colors"
+              aria-label="Open menu"
+            >
+              <Menu className="w-6 h-6" />
+            </button>
           </div>
         </div>
+
+        {/* Mobile menu - rendered via portal so it's above all content */}
+        {mobileMenuOpen && createPortal(
+          <>
+            <div
+              className="fixed inset-0 bg-transparent z-[9998] md:hidden"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-hidden="true"
+            />
+            <div className="fixed top-0 right-0 bottom-0 w-full max-w-xs bg-dark-900 border-l border-white/10 z-[9999] md:hidden p-6 pt-20 animate-in slide-in-from-right duration-300">
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                className="absolute top-6 right-6 p-2 text-gray-400 hover:text-white transition-colors"
+                aria-label="Close menu"
+              >
+                <X className="w-6 h-6" />
+              </button>
+              <div className="flex flex-col gap-6">
+                <a href="#services" onClick={() => setMobileMenuOpen(false)} className="text-base text-gray-400 hover:text-white transition-colors py-2">Services</a>
+                <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="text-base text-gray-400 hover:text-white transition-colors py-2">Pricing</a>
+                <a href="#portfolio" onClick={() => setMobileMenuOpen(false)} className="text-base text-gray-400 hover:text-white transition-colors py-2">Portfolio</a>
+                <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="btn-primary text-sm py-3 px-6 w-fit">Get Started</a>
+              </div>
+            </div>
+          </>,
+          document.body
+        )}
       </nav>
 
       {/* Hero Section */}
